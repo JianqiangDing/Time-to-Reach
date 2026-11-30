@@ -2,7 +2,7 @@ import json
 import re
 
 from scripts.report import STATUS, main, projection_panels, status_of, tex_dynamics, tex_set, time_info
-from tools.common import load_benchmark
+from tools.common import load_benchmark, paths
 
 
 def test_status_follows_the_evaluation():
@@ -35,7 +35,9 @@ def test_writes_a_self_contained_page(tmp_path):
     assert main(["--out", str(out), "--samples", "5", "--benchmarks", "NL_EIG_FIN_BACKWARD_REA_BOX"]) == 0
     page = out.read_text()
     assert 'id="NL_EIG_FIN_BACKWARD_REA_BOX"' in page
-    assert page.count('<img alt="') == 2  # the baseline figure and what HJ computed (the other tools: n/a)
+    # the baseline figure and what HJ computed (the other tools: n/a), and Fig. 6 of the paper where it is drawn
+    drawn = (paths.RESULTS_DIR / "figures" / "ex5_rev.png").exists()
+    assert page.count('<img alt="') == 2 + drawn
     # the tool's figure has the size of the paper's phase-plane figures and its caption names tool and verdict
     import base64
     import io

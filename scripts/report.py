@@ -645,7 +645,7 @@ def draw_barrier(ax, barrier, panel, ex, n, th):
 
 
 def tool_figure(bm, trajs, panel, ex, kind, data, th, rng):
-    """What one tool computed, drawn to the standard of the paper's phase-plane figures (Fig. 2):
+    """What one tool computed, drawn to the standard of the paper's phase-plane figures (Figs. 2 and 3):
     the same size, font and streamlines, the sets as there, no text in the figure. None if nothing to draw."""
     if data is None:
         return None
@@ -1166,24 +1166,32 @@ __EXPLAINER__
 # The figures of the paper's examples (scripts.paper_figures, scripts.robustness): paper label ->
 # (file under results/, benchmarks on whose page it is shown, what it shows).
 PAPER_FIGURES = {
-    "Fig. 2(a)": ("figures/ex30_rev.png", ("DUFF_FIN_REA_NONCONVEX_LEVEL_SET",),
-                  "reachable set from the non-convex initial set over the horizon (grey) and within the KRTB bounds "
-                  "(orange), with one simulated trajectory"),
-    "Fig. 2(b)": ("figures/ex31_rev.png", ("DUFF_FIN_REA_DISJOINT_BOX",),
-                  "the same for the disjoint target: the two reach-time windows"),
-    "Fig. 3": ("robustness/bound_noise_nonconvex.png", ("DUFF_FIN_REA_NONCONVEX_LEVEL_SET",),
+    "Fig. 2": ("figures/ex30_rev.png", ("DUFF_FIN_REA_NONCONVEX_LEVEL_SET",),
+               "reachable set from the non-convex initial set over the horizon (grey) and within the KRTB bounds "
+               "(orange), with one simulated trajectory"),
+    "Fig. 3": ("figures/ex31_rev.png", ("DUFF_FIN_REA_DISJOINT_BOX",),
+               "the same for the disjoint target: the two reach-time windows"),
+    "Fig. 4": ("robustness/bound_noise_nonconvex.png", ("DUFF_FIN_REA_NONCONVEX_LEVEL_SET",),
                "distribution of the magnitude bounds under multiplicative noise on the eigenfunction values "
                "(dashed: error-free)"),
-    "Fig. 4(a)": ("figures/ex60_w1000_h400_new.png", ("CP_LQR_FIN_REA_UNSAFE", "CP_LQR_FIN_REA_CONVERGE"),
+    "Fig. 5": ("figures/ex4_rev.png", ("NL_SLC_FIN_REA_BOX", "NL_SLC_FIN_UNR_BOX"),
+               "reachable set from the initial set up to the end of the second reach-time window (grey) and within "
+               "the two windows (orange), with one simulated trajectory; the target inside the limit cycle is not "
+               "reached"),
+    "Fig. 6": ("figures/ex5_rev.png", ("NL_EIG_FIN_BACKWARD_REA_BOX",),
+               "backward reachable set of the target set over the horizon (grey) and within the KRTB bounds "
+               "(orange), with one simulated backward trajectory"),
+    "Fig. 7(a)": ("figures/ex60_w1000_h400_new.png", ("CP_LQR_FIN_REA_UNSAFE", "CP_LQR_FIN_REA_CONVERGE"),
                   "cart-pole states and pole position over time with the unsafe sets, the collision-time bounds (red) "
                   "and the reach-time bounds (blue)"),
-    "Fig. 4(b)": ("figures/ex62_new.png", ("CP_LQR_FIN_REA_UNSAFE", "CP_LQR_FIN_REA_CONVERGE"),
+    "Fig. 7(b)": ("figures/ex62_new.png", ("CP_LQR_FIN_REA_UNSAFE", "CP_LQR_FIN_REA_CONVERGE"),
                   "motion snapshots from the end of the collision-time bounds to the end of the horizon; the wall of "
                   "the second unsafe set is not reached"),
-    "Fig. 4(c)": ("figures/ex61_new.png", ("CP_LQR_FIN_REA_UNSAFE",),
+    "Fig. 7(c)": ("figures/ex61_new.png", ("CP_LQR_FIN_REA_UNSAFE",),
                   "motion snapshots within the collision-time bounds; the pole reaches the wall of the first unsafe set"),
 }
 DATA_OF = {"figures/ex30_rev.png": "figures/ex30_rev.json", "figures/ex31_rev.png": "figures/ex31_rev.json",
+           "figures/ex4_rev.png": "figures/ex4_rev.json", "figures/ex5_rev.png": "figures/ex5_rev.json",
            "figures/ex60_w1000_h400_new.png": "figures/ex60_w1000_h400_new.json",
            "figures/ex62_new.png": "figures/ex62_new.json", "figures/ex61_new.png": "figures/ex61_new.json",
            "robustness/bound_noise_nonconvex.png": "robustness/DUFF_FIN_REA_NONCONVEX_LEVEL_SET.json"}
@@ -1222,7 +1230,7 @@ def paper_figures_html(bid, krtb_only=False):
                        f"<pre class='raw'>{esc(json.dumps(data_summary(data), indent=1))}</pre></details>")
         else:
             details = ""
-        source = "" if krtb_only else (" Drawn by <code>python -m scripts.robustness</code>." if label == "Fig. 3"
+        source = "" if krtb_only else (" Drawn by <code>python -m scripts.robustness</code>." if label == "Fig. 4"
                                        else " Drawn by <code>python -m scripts.paper_figures</code>.")
         blocks.append((f"{esc(label)} of the paper", image(b64, f"{label} of the paper"),
                        f"{esc(what)}.{source}{details}"))
