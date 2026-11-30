@@ -28,7 +28,7 @@ These changes apply to the whole table. They explain the new computation times a
   - The two KRTB columns time the principal eigenpairs and the reach-time bounds separately.
 - **dReach.** The models are generated from the benchmark configs (`tools/dreach/gen_drh.py`). The hand-written `.drh` files used before had errors; they remain in `benchmarks/` on this branch.
 - **Runner bugs fixed.** In CORA, a field test was always false. JuliaReach swallowed exceptions. SOSTOOLS wrote a union of sets as an intersection.
-- **Example 2 (cart-pole) re-specified.** The changes are marked in blue in `Benchmark_Specifications.pdf`:
+- **Cart-pole example (Example 4) re-specified.** The changes are marked in blue in `Benchmark_Specifications.pdf`:
   - Tedrake's equations as printed, with the pole angle measured from the hanging vertical.
   - A new LQR gain.
   - Horizon [0, 12] for CP-LQR_REA_CVG.
