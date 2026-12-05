@@ -3,7 +3,7 @@
 This note records how Table II of the paper (comparison of reachability tools on the 16 benchmarks) changed between the previous version of the paper and the current one, and why.
 
 - **Previous version:** the table of the previous version of the paper, from which the current draft started. Its verdicts are the same as in [arXiv:2411.05554](https://arxiv.org/abs/2411.05554); its times were not compared with the arXiv version.
-- **Current version:** the table written by `python -m scripts.paper_table` from `results/summary/` (`results/summary/paper_table.tex`). The current draft of the paper was checked against it cell by cell on 2026-11-08: all 112 cells agree.
+- **Current version:** the table written by `python -m scripts.paper_table` from `results/summary/`: `results/summary/paper_table_tcst.tex` in the layout of the current draft, `results/summary/paper_table.tex` with the same cells in the layout of the arXiv version. The current draft of the paper was checked against `paper_table_tcst.tex` row by row on 2026-12-05: all 112 cells and the table notes agree.
 
 In the draft, every changed cell is shown in blue. Until 2026-11-08 the 10 cells whose verdict changed were shown in red.
 
@@ -33,6 +33,10 @@ These changes apply to the whole table. They explain the new computation times a
   - A new LQR gain.
   - Horizon [0, 12] for CP-LQR_REA_CVG.
   - Walls at 1.3 and 3.7, restricted to a box inside the basin of attraction.
+- **Multi-agent example (Example 5) renumbered.** The equations listed the first coordinates of the 8 agents and then their second coordinates, while the sets, the figure and the paper take agent k at (x(2k−1), x(2k)).
+  - The variables of the equations were renumbered to agent k at (x(2k−1), x(2k)), as q = [x_1, y_1, …, x_8, y_8] in the paper.
+  - The initial set, the targets and the unsafe sets keep their values, so each set now belongs to the agent to which the paper assigns it.
+  - The three benchmarks were re-run with every tool on 2026-12-04. No verdict changed. The reach-time bounds of MAS-CON_REA_BOX changed from [4.949, 7] to [5.154, 7].
 - **Label δ-Rea.** dReach's δ-sat is written δ-Rea (footnote c), because δ-sat is not a proof of reachability.
 
 ## Changed verdicts
@@ -47,14 +51,14 @@ These changes apply to the whole table. They explain the new computation times a
 | CP-LQR_REA_CVG    | dReach     | T/O         | δ-Rea (9.46)      | Generated model of the re-specified benchmark. The precision is δ = 1e-5, because the target half-width is 1e-3. |
 | CP-LQR_REA_USF    | dReach     | Rea (0.43)  | δ-Rea (2.95)      | Only the label changed: δ-sat is now written δ-Rea. |
 | CP-LQR_UNR_SAF    | dReach     | T/O         | Unr (0.55)        | Generated model of the re-specified benchmark (wall at 3.7 inside the box X). dReach proves unsat quickly. |
-| MAS-CON_UNR_SAF_0 | dReach     | T/O         | Unr (8.21)        | The generated model proves unsat in about 8 s. A run this short means that the previous time-out was not caused by the time limit. It came from the previous hand-written model; which part of that model caused it has not been isolated. |
-| MAS-CON_UNR_SAF_1 | dReach     | T/O         | Unr (8.41)        | As for MAS-CON_UNR_SAF_0. |
+| MAS-CON_UNR_SAF_0 | dReach     | T/O         | Unr (7.09)        | The generated model proves unsat in about 7 s. A run this short means that the previous time-out was not caused by the time limit. It came from the previous hand-written model; which part of that model caused it has not been isolated. |
+| MAS-CON_UNR_SAF_1 | dReach     | T/O         | Unr (7.11)        | As for MAS-CON_UNR_SAF_0. |
 
 Every new verdict agrees with the simulation baseline (`python -m scripts.evaluate_results` reports no contradiction). The online report shows each of these results next to the simulated trajectories.
 
 ## Note on MAS-CON_REA_BOX
 
-Between 2026-11-06 and 2026-11-08, the draft showed 57.89 s for the KRTB eigenpairs of MAS-CON_REA_BOX. That value came from a run of 2026-11-06. The benchmark was re-run on 2026-11-08, which gave 56.93 s with the same bounds [4.949, 7]. The draft now shows 56.93.
+Between 2026-11-06 and 2026-11-08, the draft showed 57.89 s for the KRTB eigenpairs of MAS-CON_REA_BOX. That value came from a run of 2026-11-06. The benchmark was re-run on 2026-11-08, which gave 56.93 s with the same bounds [4.949, 7]. After the renumbering of 2026-12-04 (see [What changed in the experiments](#what-changed-in-the-experiments)), the re-run gave 55.96 s and the bounds [5.154, 7]. The draft now shows these.
 
 ## All cells
 
@@ -81,6 +85,6 @@ The KRTB eigenpairs column has times only, or "Analytical" when the eigenfunctio
 | CP-LQR_REA_CVG | 64.86 → 6.82 | Rea (0.08) → Rea (0.02) | **× (4.67) → Rea (14.71)** | **× (35.60) → Rea (14.85)** | **T/O → δ-Rea (9.46)** | = OOM | = N/A |
 | CP-LQR_REA_USF | 54.76 → 55.91 | Rea (0.11) → Rea (0.01) | = N/A | = N/A | **Rea (0.43) → δ-Rea (2.95)** | = OOM | = N/A |
 | CP-LQR_UNR_SAF | 21.16 → 54.49 | Unr (0.04) → Unr (0.01) | = N/A | = N/A | **T/O → Unr (0.55)** | = OOM | = N/A |
-| MAS-CON_REA_BOX | 801.86 → 56.93 | Rea (0.06) → Rea (0.01) | Rea (77.26) → Rea (52.18) | Rea (1110.07) → Rea (47.37) | = T/O | = OOM | = N/A |
-| MAS-CON_UNR_SAF_0 | 782.91 → 60.40 | Unr (0.05) → Unr (0.01) | Unr (76.03) → Unr (51.76) | Unr (1110.22) → Unr (43.81) | **T/O → Unr (8.21)** | = OOM | = N/A |
-| MAS-CON_UNR_SAF_1 | 787.40 → 60.45 | Unr (0.06) → Unr (0.01) | Unr (76.38) → Unr (52.18) | Unr (1099.77) → Unr (43.32) | **T/O → Unr (8.41)** | = OOM | = N/A |
+| MAS-CON_REA_BOX | 801.86 → 55.96 | Rea (0.06) → Rea (0.04) | Rea (77.26) → Rea (50.59) | Rea (1110.07) → Rea (43.00) | = T/O | = OOM | = N/A |
+| MAS-CON_UNR_SAF_0 | 782.91 → 56.12 | Unr (0.05) → Unr (0.01) | Unr (76.03) → Unr (50.18) | Unr (1110.22) → Unr (42.63) | **T/O → Unr (7.09)** | = OOM | = N/A |
+| MAS-CON_UNR_SAF_1 | 787.40 → 55.04 | Unr (0.06) → Unr (0.01) | Unr (76.38) → Unr (51.51) | Unr (1099.77) → Unr (41.90) | **T/O → Unr (7.11)** | = OOM | = N/A |
