@@ -1174,26 +1174,33 @@ PAPER_FIGURES = {
     "Fig. 4": ("robustness/bound_noise_nonconvex.png", ("DUFF_FIN_REA_NONCONVEX_LEVEL_SET",),
                "distribution of the magnitude bounds under multiplicative noise on the eigenfunction values "
                "(dashed: error-free)"),
-    "Fig. 5": ("figures/ex4_rev.png", ("NL_SLC_FIN_REA_BOX", "NL_SLC_FIN_UNR_BOX"),
+    "Fig. 6": ("figures/ex4_rev.png", ("NL_SLC_FIN_REA_BOX", "NL_SLC_FIN_UNR_BOX"),
                "reachable set from the initial set up to the end of the second reach-time window (grey) and within "
                "the two windows (orange), with one simulated trajectory; the target inside the limit cycle is not "
                "reached"),
-    "Fig. 6": ("figures/ex5_rev.png", ("NL_EIG_FIN_BACKWARD_REA_BOX",),
+    "Fig. 7": ("figures/ex5_rev.png", ("NL_EIG_FIN_BACKWARD_REA_BOX",),
                "backward reachable set of the target set over the horizon (grey) and within the KRTB bounds "
                "(orange), with one simulated backward trajectory"),
-    "Fig. 7(a)": ("figures/ex60_w1000_h400_new.png", ("CP_LQR_FIN_REA_UNSAFE", "CP_LQR_FIN_REA_CONVERGE"),
+    "Fig. 8(a)": ("figures/ex60_w1000_h400_new.png", ("CP_LQR_FIN_REA_UNSAFE", "CP_LQR_FIN_REA_CONVERGE"),
                   "cart-pole states and pole position over time with the unsafe sets, the collision-time bounds (red) "
                   "and the reach-time bounds (blue)"),
-    "Fig. 7(b)": ("figures/ex62_new.png", ("CP_LQR_FIN_REA_UNSAFE", "CP_LQR_FIN_REA_CONVERGE"),
+    "Fig. 8(b)": ("figures/ex62_new.png", ("CP_LQR_FIN_REA_UNSAFE", "CP_LQR_FIN_REA_CONVERGE"),
                   "motion snapshots from the end of the collision-time bounds to the end of the horizon; the wall of "
                   "the second unsafe set is not reached"),
-    "Fig. 7(c)": ("figures/ex61_new.png", ("CP_LQR_FIN_REA_UNSAFE",),
+    "Fig. 8(c)": ("figures/ex61_new.png", ("CP_LQR_FIN_REA_UNSAFE",),
                   "motion snapshots within the collision-time bounds; the pole reaches the wall of the first unsafe set"),
+    "Fig. 9": ("figures/ex70_rev.png", ("MAS_CON_FIN_REA_BOX", "MAS_CON_FIN_UNR_SAFE_0", "MAS_CON_FIN_UNR_SAFE_1"),
+               "communication graph of the agents, read from the coupling terms of the dynamics; the principal "
+               "eigenvalues that the paper lists next to it, numbered by k, are in the data behind the figure"),
+    "Fig. 10": ("figures/ex71_rev.png", ("MAS_CON_FIN_REA_BOX", "MAS_CON_FIN_UNR_SAFE_0", "MAS_CON_FIN_UNR_SAFE_1"),
+                "reachable sets of the agents over the horizon (grey), each in the agent's plane, with the trajectory "
+                "from the centre of the initial set, the initial sets, the target set and the two unsafe sets"),
 }
 DATA_OF = {"figures/ex30_rev.png": "figures/ex30_rev.json", "figures/ex31_rev.png": "figures/ex31_rev.json",
            "figures/ex4_rev.png": "figures/ex4_rev.json", "figures/ex5_rev.png": "figures/ex5_rev.json",
            "figures/ex60_w1000_h400_new.png": "figures/ex60_w1000_h400_new.json",
            "figures/ex62_new.png": "figures/ex62_new.json", "figures/ex61_new.png": "figures/ex61_new.json",
+           "figures/ex70_rev.png": "figures/ex70_rev.json", "figures/ex71_rev.png": "figures/ex71_rev.json",
            "robustness/bound_noise_nonconvex.png": "robustness/DUFF_FIN_REA_NONCONVEX_LEVEL_SET.json"}
 
 
